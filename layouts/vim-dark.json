@@ -58,13 +58,25 @@
                   "background": "chrome"
                 },
                 {
+                  "id": "seats",
+                  "type": "block",
+                  "content": {
+                    "mod": "seats"
+                  },
+                  "size": {
+                    "weight": 1
+                  },
+                  "min": 90,
+                  "background": "chrome"
+                },
+                {
                   "id": "agents",
                   "type": "block",
                   "content": {
                     "mod": "omarchy-agents"
                   },
                   "size": {
-                    "weight": 1
+                    "weight": 0.5
                   },
                   "min": 90,
                   "background": "chrome"
@@ -144,7 +156,7 @@
                       },
                       "focus": {
                         "width": 1,
-                        "color": "accent"
+                        "color": "dim"
                       },
                       "radius": 0,
                       "gap": 1,
@@ -203,7 +215,7 @@
                     "px": 420
                   },
                   "min": 280,
-                  "max": 900,
+                  "max": 4000,
                   "hidden": true,
                   "background": "chrome"
                 }
@@ -235,7 +247,7 @@
     }
   ],
   "background": "canvas",
-  "theme": "vim-dark",
+  "theme": "true-dark",
   "font": "JetBrains Mono",
   "font_size": 14,
   "ui_font": "JetBrains Mono",

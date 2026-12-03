@@ -127,10 +127,16 @@
     "alt-;": "mod.open:omarchy-palette",
     "alt-/": "mod.open:omarchy-picker",
     "alt-e": "layout.toggle:panel",
-    "alt-\\": "layout.toggle:sidebar"
+    "alt-\\": "layout.toggle:sidebar",
+    "alt-n": "seats.next",
+    "alt-m": "layout.toggle:main"
   },
   "mod:vim-files": {
     "cmd-s": "vim-files.save",
-    "ctrl-s": "vim-files.save"
+    "ctrl-s": "vim-files.save",
+    "ctrl-n": "vim-files.complete-next",
+    "ctrl-p": "vim-files.complete-prev",
+    "tab": "vim-files.tab",
+    "alt-b": "vim-files.toggle-tree"
   }
 }

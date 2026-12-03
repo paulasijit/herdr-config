@@ -20,9 +20,11 @@
 
 /themes/*
 !/themes/vim-dark.json
+!/themes/true-dark.json
 
 /mods/*
 !/mods/vim-files/
+!/mods/seats/
 # vendored from github.com/shafiqimtiaz/herdr-omarchy; vim-dark is built on them
 !/mods/omarchy-*/
 

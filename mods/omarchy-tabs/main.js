@@ -211,8 +211,10 @@ export default class Tabs extends View {
         .tooltip([name, detail, tabPanes.map(p => p.terminal).filter(Boolean).join(", ")].filter(Boolean).join("\n"))
         // The close button shows on the active tab and on the one under the pointer.
         .on_hover((over, cx) => { if (over) this.overTab = c.id; else if (this.overTab === c.id) this.overTab = null; cx.notify(); })
-        // Matches the pane's focus frame.
-        .when(c.active, el => el.border_2().border_color(t.accent)).when(!c.active, el => el.border_r(1).border_color(t.border))
+        // The shown tab is the pane's own color, so it reads as part of it, under a thin neutral line:
+        // no colored box (the accent frame it had was louder than what it marks).
+        .relative().border_r(1).border_color(t.border)
+        .when(c.active, el => el.child(div().absolute().top_0().left_0().right_0().h(2).bg(t.muted)))
         .bg(c.active ? t.background : idle).text_color(c.active ? t.foreground : t.muted)
         .hover(s => s.bg(c.active ? t.background : hov))
         .on_mouse_down("left", (e, cx) => { cx.stop_propagation(); this.pressed = i; if (e.click_count === 2) runOmarchy("tab.rename", { id: c.id }); })
