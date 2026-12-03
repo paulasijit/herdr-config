@@ -5,6 +5,10 @@ called `vim-dark`, an in-app code editor with completion and format-on-save, and
 
 Everything here is plain files that Herdr reads from `~/.config/herdr-app`. Edits apply live.
 
+![vim-dark](preview.png)
+
+`RECIPE.md` is the brief an agent can build this layout from.
+
 ## What you get
 
 - **`vim-dark` layout**: sidebar (spaces, seats, agents), tab strip, terminals, and a files/changes panel on the
