@@ -54,8 +54,7 @@ Switch to the layout with `cmd-shift-l` and pick `vim-dark`.
 `settings.json` is my own app settings. Copy from it what you like; you don't need it.
 
 To use only one mod, copy its folder into `~/.config/herdr-app/mods/` and add a block for it to your own layout,
-for example `{ "type": "block", "content": { "mod": "vim-files" } }`. `vim-files` and `seats` stand alone;
-`seats` borrows three icons from `omarchy-chrome`.
+for example `{ "type": "block", "content": { "mod": "vim-files" } }`. `vim-files` and `seats` stand alone.
 
 ## Keys
 
@@ -126,6 +125,16 @@ To list only some rigs: `"content": { "mod": "seats", "props": { "rigs": ["my-ri
   `herdr-app status` shows errors. Reloading `vim-files` closes the file open in it, unsaved edits included.
 - **This repo** ignores everything Herdr writes itself. `.gitignore` is a list of what to keep, so a new mod,
   layout or theme needs a `!` line there.
+
+## Gallery folders
+
+The repo root is the `vim-dark` layout as the Herdr gallery expects it (`layouts/`, `mods/`, `RECIPE.md`,
+`preview.png`). `share/vim-files/` and `share/seats/` hold the two mods on their own, each with its recipe, preview
+and key snippet. They are copies of `mods/vim-files` and `mods/seats`: run `share/sync.sh` after changing either.
+
+## License
+
+MIT, see `LICENSE`. The `omarchy-*` mods keep their own licenses.
 
 ## Credits
 

@@ -1,0 +1,10 @@
+{
+  "mod:vim-files": {
+    "cmd-s": "vim-files.save",
+    "ctrl-s": "vim-files.save",
+    "ctrl-n": "vim-files.complete-next",
+    "ctrl-p": "vim-files.complete-prev",
+    "tab": "vim-files.tab",
+    "alt-b": "vim-files.toggle-tree"
+  }
+}

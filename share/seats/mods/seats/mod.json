@@ -1,0 +1,8 @@
+{
+  "place": "none",
+  "title": "Seats",
+  "palette": [
+    { "title": "Go to the next seat that needs you", "command": "seats.next", "words": "rig agent waiting blocked jump" },
+    { "title": "Refresh seats", "command": "seats.refresh", "words": "rig agent status reload" }
+  ]
+}

@@ -350,7 +350,7 @@ export default class Seats extends View {
         .tooltip(put_away ? "Show in the list again" : "Hide from this list (the seat keeps running)")
         .on_mouse_down("left", (_e, cx) => cx.stop_propagation())
         .on_click((_e, cx) => { cx.stop_propagation(); this.hide(seat, !put_away, cx); })
-        .child(put_away ? div().text_size(10.5).child("show") : svg("mods/omarchy-chrome/x.svg").size(13));
+        .child(put_away ? div().text_size(10.5).child("show") : svg("mods/seats/x.svg").size(13));
       return h_flex().id(`seat-${seat}`).tooltip(tip).relative().px(8).h(26).flex_none().border(1).border_color(t.foreground + "00").items_center().gap(8)
         .when(Boolean(on), (el) => el.bg(t.foreground + "2e").child(div().absolute().left(-1).top(-1).bottom(-1).w(2).bg(t.accent)))
         .cursor_pointer()
@@ -364,7 +364,7 @@ export default class Seats extends View {
         .child(h_flex().flex_1().min_w(0).gap(5).items_center()
           .child(div().min_w(0).truncate().text_color(quiet && !on ? t.muted : t.foreground).child(name))
           .when(Boolean(fits), (el) => el.child(div().flex_1().min_w(0).truncate().text_color(t.dim).child(`· ${also}`))))
-        .when(!terminal, (el) => el.child(svg("mods/omarchy-chrome/plus.svg").size(11).flex_none().text_color(t.dim)))
+        .when(!terminal, (el) => el.child(svg("mods/seats/plus.svg").size(11).flex_none().text_color(t.dim)))
         .when(hovered, (el) => el.child(control))
         .when(!hovered && Boolean(since), (el) => el.child(div().flex_none().text_size(11).text_color(t.dim).child(duration(now - since))))
         .child(this.mark(t, s, true));
@@ -380,7 +380,7 @@ export default class Seats extends View {
         .child(div().truncate().text_color(color).child(LABEL[g.s]))
         .child(div().text_color(t.dim).child(String(g.members.length)))
         .child(div().flex_1())
-        .when(!open, (el) => el.child(svg("mods/omarchy-chrome/chevron-right.svg").size(11).flex_none().text_color(t.dim)));
+        .when(!open, (el) => el.child(svg("mods/seats/chevron-right.svg").size(11).flex_none().text_color(t.dim)));
     };
 
     // The hidden seats, folded at the foot of the list; it says so when one of them needs you.
@@ -393,7 +393,7 @@ export default class Seats extends View {
       .child(div().text_color(t.dim).child(String(away.length)))
       .when(awayNeeds > 0, (el) => el.child(div().text_color(t.blocked).child(`\u00b7 ${awayNeeds} need${awayNeeds === 1 ? "s" : ""} you`)))
       .child(div().flex_1())
-      .when(!this.showHidden, (el) => el.child(svg("mods/omarchy-chrome/chevron-right.svg").size(11).flex_none().text_color(t.dim)));
+      .when(!this.showHidden, (el) => el.child(svg("mods/seats/chevron-right.svg").size(11).flex_none().text_color(t.dim)));
 
     const rows = rail
       ? groups.flatMap((g) => g.members.map((n) => row(n, g.s)))
