@@ -1,0 +1,34 @@
+# Herdr writes most of this folder itself: shipped mods and layouts, icons/,
+# frame/, type files, window and mod state. Other tools add theirs (OpenRig's
+# rig layout and rig-* mods). None of that belongs here, so everything is
+# ignored and only what is ours is listed.
+#
+# Adding a mod, layout or theme of your own: add a `!` line for it below.
+
+/*
+!/.gitignore
+!/README.md
+!/LICENSE-omarchy
+!/keys.json
+!/settings.json
+!/layouts/
+!/themes/
+!/mods/
+
+/layouts/*
+!/layouts/vim-dark.json
+
+/themes/*
+!/themes/vim-dark.json
+
+/mods/*
+!/mods/vim-files/
+# vendored from github.com/shafiqimtiaz/herdr-omarchy; vim-dark is built on them
+!/mods/omarchy-*/
+
+# Generated type files (about 800 KB per mod folder), written by Herdr
+gpui-kit.d.ts
+
+.DS_Store
+*.error
+*.reset-*
