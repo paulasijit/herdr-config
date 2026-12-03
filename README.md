@@ -1,11 +1,49 @@
 # herdr-config
 
-A setup for the Herdr desktop app: a true-black layout
-called `vim-dark`, an in-app code editor with completion and format-on-save, and a status board for OpenRig agents.
+**A true-black Herdr workspace with a built-in code editor and an agent status board.**
 
-Everything here is plain files that Herdr reads from `~/.config/herdr-app`. Edits apply live.
+![vim-dark: sidebar with seats, a terminal, and the files panel with the editor open](preview.png)
 
-![vim-dark](preview.png)
+Three pieces, usable together or one at a time:
+
+- **`vim-files`**: a files panel that is also a code editor, with word completion, syntax colors and
+  format-on-save (`gofmt`, `rustfmt`, `ruff`/`black`, your project's prettier).
+- **`seats`**: a board of your OpenRig agent seats that shows who is waiting for you, who is working and who is
+  down, with one key to jump to the next one that needs you.
+- **`vim-dark`**: the layout and `true-dark` theme around them. Pure black, soft grey text, no colored frames.
+
+## Install in one line
+
+Paste one of these to the agent in your Herdr terminal:
+
+```
+Read ~/.config/herdr-app/AGENTS.md, then add this layout: herdr.dev/layouts/paulasijit/herdr-config
+```
+
+```
+Read ~/.config/herdr-app/AGENTS.md, then add this mod: herdr.dev/mods/paulasijit/herdr-config--share--vim-files
+```
+
+```
+Read ~/.config/herdr-app/AGENTS.md, then add this mod: herdr.dev/mods/paulasijit/herdr-config--share--seats
+```
+
+Your own layout stays as it is. Manual steps are under [Install](#install) below.
+
+## What runs on your machine
+
+Nothing here reaches the network. The mods run these programs, and only these:
+
+| Mod | Runs | Why |
+|---|---|---|
+| `vim-files` | `git` | file status marks, and words from the repository for completion |
+| `vim-files` | `gofmt`, `rustfmt`, `ruff`, `black`, the project's `prettier` | format on save, only the ones you have installed |
+| `vim-files` | your login shell, once | to find where those formatters are |
+| `seats` | `rig ps` through `node` | to read seat status every 5 seconds |
+| `seats` | your login shell, once | to find `node` and `rig` |
+
+`vim-files` reads and writes only the files you open and save. The `omarchy-*` mods are third-party; see
+[Credits](#credits).
 
 `RECIPE.md` is the brief an agent can build this layout from.
 
